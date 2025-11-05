@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Task, TaskList
+from .models import Task, TaskList, User
 
 class TaskInline(admin.TabularInline):
     model = Task
@@ -11,3 +11,4 @@ class TaskListAdmin(admin.ModelAdmin):
 # Register your models here.
 admin.site.register(TaskList,TaskListAdmin)
 admin.site.register(Task)
+admin.site.register(User)

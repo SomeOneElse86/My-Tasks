@@ -3,10 +3,20 @@ from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
-from .models import Task, TaskList
-from .serializers import TaskAPISerializer, TaskListSerializer
+from .models import Task, TaskList, User
+from .serializers import TaskAPISerializer, TaskListAPISerializer, UserAPISerializer
 
 # Create your views here.
+class UserAPIView(generics.ListCreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserAPISerializer
+    permission_classes = [IsAuthenticated]
+
+class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserAPISerializer
+    permission_classes = [IsAuthenticated]
+
 class TaskAPIView(generics.ListCreateAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskAPISerializer
@@ -19,13 +29,13 @@ class TaskDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 class TaskListAPIView(generics.ListCreateAPIView):
     queryset = TaskList.objects.all()
-    serializer_class = TaskListSerializer
+    serializer_class = TaskListAPISerializer
     permission_classes = [IsAuthenticated]
 
 
 class TaskListDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = TaskList.objects.all()
-    serializer_class = TaskListSerializer
+    serializer_class = TaskListAPISerializer
     permission_classes = [IsAuthenticated]
 
 def search_tasks(request):

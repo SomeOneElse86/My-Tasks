@@ -1,7 +1,17 @@
 from rest_framework import serializers
-from .models import Task, TaskList
+from .models import Task, TaskList, User
 
-class TaskListSerializer(serializers.ModelSerializer):
+class UserAPISerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'firstname',
+            'lastname',
+            'email',
+        ]
+
+class TaskListAPISerializer(serializers.ModelSerializer):
     class Meta:
         model = TaskList
         fields = [
@@ -11,8 +21,6 @@ class TaskListSerializer(serializers.ModelSerializer):
         read_only_fields = [
             'id',
         ]
-        
-
 
 class TaskAPISerializer(serializers.ModelSerializer):
     class Meta:
